@@ -1,7 +1,7 @@
 <template>
   <span
     :class="[
-      'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold select-none border',
+      'inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold select-none border',
       styleMap[statusKey]?.classes || 'bg-slate-50 text-slate-600 border-slate-200'
     ]"
   >
