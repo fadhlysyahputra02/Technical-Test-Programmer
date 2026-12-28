@@ -1,102 +1,103 @@
 <template>
-  <div class="min-h-screen bg-[#0F0F16] text-[#E4E4ED] p-8">
-    <div class="max-w-6xl mx-auto space-y-8">
-      <!-- Header -->
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-purple-400 to-indigo-300 bg-clip-text text-transparent">Daftar Permohonan</h1>
-          <p class="text-sm text-gray-400 mt-1">Lacak dan kelola status permohonan Anda</p>
-        </div>
-        <router-link
-          to="/applications/create"
-          class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-all shadow-lg shadow-purple-600/10 active:scale-[0.98]"
-        >
-          Buat Permohonan Baru
-        </router-link>
+  <div class="space-y-6">
+    <!-- Header -->
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div>
+        <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Daftar Permohonan</h1>
+        <p class="mt-1 text-sm text-slate-500">Lacak dan kelola status permohonan Anda</p>
       </div>
-
-      <!-- Filters Section -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-white/[0.02] border border-white/[0.08] p-5 rounded-xl">
-        <BaseSelect
-          label="Pilih Proyek"
-          v-model="filters.project_id"
-          :options="projectOptions"
-          placeholder="Semua Proyek"
-          @update:modelValue="handleFilterChange"
-        />
-
-        <BaseSelect
-          label="Pilih Status"
-          v-model="filters.status"
-          :options="statusOptions"
-          placeholder="Semua Status"
-          @update:modelValue="handleFilterChange"
-        />
-
-        <BaseInput
-          label="Tanggal Mulai"
-          v-model="filters.date_from"
-          type="date"
-          @input="handleFilterChange"
-        />
-
-        <BaseInput
-          label="Tanggal Selesai"
-          v-model="filters.date_to"
-          type="date"
-          @input="handleFilterChange"
-        />
-      </div>
-
-      <!-- Data Table -->
-      <DataTable
-        :columns="columns"
-        :rows="applicationStore.list"
-        :loading="applicationStore.loading"
+      <router-link
+        to="/applications/create"
+        class="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-600/20 transition-all hover:from-indigo-500 hover:to-violet-500 active:scale-[0.98]"
       >
-        <template #application_number="{ row }">
-          <router-link :to="`/applications/${row.id}`" class="text-purple-400 hover:underline font-semibold font-mono">
-            {{ row.application_number }}
-          </router-link>
-        </template>
-        <template #project="{ row }">
-          {{ row.project?.name || '–' }}
-        </template>
-        <template #status="{ row }">
-          <StatusBadge :status="row.status" />
-        </template>
-        <template #submitted_at="{ row }">
-          {{ formatDate(row.submitted_at) }}
-        </template>
-        <template #action="{ row }">
-          <div class="flex items-center gap-2">
-            <router-link
-              :to="`/applications/${row.id}`"
-              class="text-xs bg-white/5 border border-white/10 hover:bg-white/10 text-white font-medium px-3 py-1.5 rounded-lg transition-all"
-            >
-              Detail
-            </router-link>
-            <router-link
-              v-if="row.status === 'draft' || row.status === 'revision_requested'"
-              :to="`/applications/${row.id}/edit`"
-              class="text-xs bg-purple-500/10 border border-purple-500/20 hover:bg-purple-500/20 text-purple-300 font-medium px-3 py-1.5 rounded-lg transition-all"
-            >
-              Edit
-            </router-link>
-          </div>
-        </template>
-      </DataTable>
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+        Buat Permohonan Baru
+      </router-link>
+    </div>
 
-      <!-- Pagination -->
-      <Pagination
-        v-if="applicationStore.pagination.last_page > 1"
-        :current-page="applicationStore.pagination.current_page"
-        :last-page="applicationStore.pagination.last_page"
-        :total="applicationStore.pagination.total"
-        :per-page="applicationStore.pagination.per_page"
-        @change="handlePageChange"
+    <!-- Filters Section -->
+    <div class="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
+      <BaseSelect
+        label="Pilih Proyek"
+        v-model="filters.project_id"
+        :options="projectOptions"
+        placeholder="Semua Proyek"
+        @update:modelValue="handleFilterChange"
+      />
+
+      <BaseSelect
+        label="Pilih Status"
+        v-model="filters.status"
+        :options="statusOptions"
+        placeholder="Semua Status"
+        @update:modelValue="handleFilterChange"
+      />
+
+      <BaseInput
+        label="Tanggal Mulai"
+        v-model="filters.date_from"
+        type="date"
+        @input="handleFilterChange"
+      />
+
+      <BaseInput
+        label="Tanggal Selesai"
+        v-model="filters.date_to"
+        type="date"
+        @input="handleFilterChange"
       />
     </div>
+
+    <!-- Data Table -->
+    <DataTable
+      :columns="columns"
+      :rows="applicationStore.list"
+      :loading="applicationStore.loading"
+    >
+      <template #application_number="{ row }">
+        <router-link :to="`/applications/${row.id}`" class="font-mono font-semibold text-indigo-600 hover:text-indigo-700 hover:underline">
+          {{ row.application_number }}
+        </router-link>
+      </template>
+      <template #project="{ row }">
+        {{ row.project?.name || '–' }}
+      </template>
+      <template #status="{ row }">
+        <StatusBadge :status="row.status" />
+      </template>
+      <template #submitted_at="{ row }">
+        {{ formatDate(row.submitted_at) }}
+      </template>
+      <template #action="{ row }">
+        <div class="flex items-center gap-2">
+          <router-link
+            :to="`/applications/${row.id}`"
+            class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-900"
+          >
+            Detail
+          </router-link>
+          <router-link
+            v-if="row.status === 'draft' || row.status === 'revision_requested'"
+            :to="`/applications/${row.id}/edit`"
+            class="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-100"
+          >
+            Edit
+          </router-link>
+        </div>
+      </template>
+    </DataTable>
+
+    <!-- Pagination -->
+    <Pagination
+      v-if="applicationStore.pagination.last_page > 1"
+      :current-page="applicationStore.pagination.current_page"
+      :last-page="applicationStore.pagination.last_page"
+      :total="applicationStore.pagination.total"
+      :per-page="applicationStore.pagination.per_page"
+      @change="handlePageChange"
+    />
   </div>
 </template>
 

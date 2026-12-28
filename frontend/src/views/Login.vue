@@ -1,22 +1,22 @@
 <template>
-  <div class="min-h-screen bg-[#0F0F16] text-[#E4E4ED] flex flex-col justify-center items-center px-6 py-12 relative overflow-hidden">
-    <!-- Background Glows -->
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none"></div>
-    <div class="absolute top-12 right-12 w-72 h-72 bg-blue-500/5 rounded-full blur-[80px] pointer-events-none"></div>
+  <div class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-white to-indigo-50 px-6 py-12 text-slate-900">
+    <!-- Dekorasi latar lembut -->
+    <div class="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-indigo-200/40 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-32 left-0 h-96 w-96 rounded-full bg-violet-200/40 blur-3xl"></div>
 
     <!-- Login Card -->
-    <div class="w-full max-w-md bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl p-8 relative z-10 shadow-2xl">
-      <div class="text-center mb-8">
-        <div class="h-12 w-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-purple-500/20 mx-auto mb-4">
-          <span class="font-bold text-white text-xl">LS</span>
+    <div class="relative z-10 w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/70">
+      <div class="mb-8 text-center">
+        <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 shadow-lg shadow-indigo-600/25">
+          <span class="text-xl font-bold text-white">LS</span>
         </div>
-        <h2 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
+        <h2 class="text-3xl font-extrabold tracking-tight text-slate-900">
           Selamat Datang
         </h2>
-        <p class="text-sm text-gray-400 mt-2">Masuk ke Sistem Persetujuan Dokumen</p>
+        <p class="mt-2 text-sm text-slate-500">Masuk ke Sistem Persetujuan Dokumen</p>
       </div>
 
-      <form @submit.prevent="handleSubmit" class="space-y-6">
+      <form @submit.prevent="handleSubmit" class="space-y-5">
         <BaseInput
           label="Alamat Email"
           v-model="form.email"
@@ -35,22 +35,22 @@
           :error="errors.password?.[0]"
         />
 
-        <div v-if="generalError" class="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg p-3">
+        <div v-if="generalError" class="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">
           {{ generalError }}
         </div>
 
         <BaseButton
           type="submit"
           :loading="loading"
-          customClass="w-full py-3.5"
+          customClass="w-full py-3"
         >
           Masuk
         </BaseButton>
       </form>
 
-      <div class="mt-6 text-center text-sm text-gray-400">
+      <div class="mt-6 text-center text-sm text-slate-500">
         Belum memiliki akun?
-        <router-link to="/register" class="text-purple-400 hover:underline">Daftar Sekarang</router-link>
+        <router-link to="/register" class="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline">Daftar Sekarang</router-link>
       </div>
     </div>
   </div>
@@ -79,7 +79,7 @@ const generalError = ref(null)
 const handleSubmit = async () => {
   errors.value = {}
   generalError.value = null
-  
+
   try {
     await login(form.value)
     success('Login berhasil! Selamat datang kembali.')

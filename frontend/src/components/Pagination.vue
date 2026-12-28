@@ -1,13 +1,13 @@
 <template>
-  <div class="flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-4 border border-white/[0.08] rounded-xl bg-white/[0.01]">
+  <div class="flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-4 border border-slate-200 rounded-2xl bg-white shadow-sm">
     <!-- Items range info -->
-    <div class="text-xs text-gray-400">
+    <div class="text-xs text-slate-500">
       Menampilkan
-      <span class="font-semibold text-white">{{ rangeStart }}</span>
+      <span class="font-semibold text-slate-800">{{ rangeStart }}</span>
       sampai
-      <span class="font-semibold text-white">{{ rangeEnd }}</span>
+      <span class="font-semibold text-slate-800">{{ rangeEnd }}</span>
       dari
-      <span class="font-semibold text-white">{{ total }}</span>
+      <span class="font-semibold text-slate-800">{{ total }}</span>
       item
     </div>
 
@@ -16,7 +16,8 @@
       <!-- Prev Button -->
       <button
         :disabled="currentPage === 1"
-        class="p-2 border border-white/[0.08] rounded-lg bg-white/[0.02] text-gray-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
+        class="p-2 border border-slate-300 rounded-lg bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+        aria-label="Halaman sebelumnya"
         @click="goToPage(currentPage - 1)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -32,8 +33,8 @@
         :class="[
           'px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors border',
           page === currentPage
-            ? 'bg-purple-600 border-purple-500 text-white'
-            : 'bg-white/[0.02] border-white/[0.08] text-gray-400 hover:text-white hover:bg-white/[0.05] disabled:border-transparent disabled:bg-transparent'
+            ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm'
+            : 'bg-white border-slate-300 text-slate-600 hover:text-slate-900 hover:bg-slate-50 disabled:border-transparent disabled:bg-transparent'
         ]"
         @click="goToPage(page)"
       >
@@ -43,7 +44,8 @@
       <!-- Next Button -->
       <button
         :disabled="currentPage === lastPage"
-        class="p-2 border border-white/[0.08] rounded-lg bg-white/[0.02] text-gray-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors"
+        class="p-2 border border-slate-300 rounded-lg bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+        aria-label="Halaman berikutnya"
         @click="goToPage(currentPage + 1)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

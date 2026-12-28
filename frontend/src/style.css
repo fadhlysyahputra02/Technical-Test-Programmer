@@ -5,9 +5,10 @@
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  /* Tema terang saja, tidak mengikuti mode gelap sistem */
+  color-scheme: light;
+  color: #0f172a;
+  background-color: #f8fafc;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -17,12 +18,17 @@
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  background-color: #f8fafc;
 }
 
 #app {
   width: 100%;
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: #c7d2fe;
+  color: #312e81;
 }

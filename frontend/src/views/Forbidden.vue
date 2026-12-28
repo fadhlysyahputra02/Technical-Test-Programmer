@@ -1,16 +1,13 @@
 <template>
-  <div class="min-h-screen bg-[#0F0F16] text-[#E4E4ED] flex flex-col justify-center items-center px-6 py-12 relative overflow-hidden">
-    <!-- Background Glow -->
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-red-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="flex items-center justify-center px-6 py-16">
+    <div class="w-full max-w-md rounded-3xl border border-slate-200 bg-white px-8 py-12 text-center shadow-sm">
+      <h1 class="mb-2 select-none text-8xl font-black text-rose-100">403</h1>
+      <h2 class="mb-2 text-2xl font-bold text-slate-900">Akses Ditolak</h2>
+      <p class="mb-8 text-sm text-slate-500">Anda tidak memiliki izin (role/permission) untuk mengakses halaman ini.</p>
 
-    <div class="text-center max-w-md relative z-10">
-      <h1 class="text-8xl font-black text-red-500/20 mb-4 select-none">403</h1>
-      <h2 class="text-2xl font-bold mb-2">Akses Ditolak</h2>
-      <p class="text-gray-400 text-sm mb-8">Anda tidak memiliki izin (role/permission) untuk mengakses halaman ini.</p>
-      
       <router-link
         to="/dashboard"
-        class="inline-block bg-white/[0.05] border border-white/[0.08] hover:bg-white/[0.08] text-white text-sm font-semibold px-6 py-3 rounded-lg transition-all"
+        class="inline-block rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-600/20 transition-all hover:from-indigo-500 hover:to-violet-500"
       >
         Kembali ke Dashboard
       </router-link>

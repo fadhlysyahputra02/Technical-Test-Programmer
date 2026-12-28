@@ -1,126 +1,125 @@
 <template>
-  <div class="min-h-screen bg-[#0F0F16] text-[#E4E4ED] p-8">
-    <div class="max-w-4xl mx-auto space-y-8">
-      <!-- Back Link -->
-      <router-link to="/applications" class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors duration-200">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-        </svg>
-        Kembali ke Daftar Permohonan
-      </router-link>
+  <div class="space-y-6">
+    <!-- Back Link -->
+    <router-link to="/applications" class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition-colors hover:text-indigo-700">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+      </svg>
+      Kembali ke Daftar Permohonan
+    </router-link>
 
-      <!-- Loading Details -->
-      <div v-if="fetching" class="flex justify-center items-center py-20">
-        <svg class="animate-spin h-10 w-10 text-purple-500" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-        </svg>
+    <!-- Loading Details -->
+    <div v-if="fetching" class="flex items-center justify-center py-20">
+      <svg class="h-10 w-10 animate-spin text-indigo-600" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+    </div>
+
+    <div v-else class="space-y-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">
+            Edit Permohonan
+          </h1>
+          <p class="mt-1 font-mono text-sm text-slate-500">Nomor: {{ application.application_number }} (Versi {{ application.version }})</p>
+        </div>
+        <StatusBadge :status="application.status" />
       </div>
 
-      <div v-else class="space-y-6">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div>
-            <h1 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
-              Edit Permohonan
-            </h1>
-            <p class="text-sm text-gray-400 mt-1 font-mono">Nomor: {{ application.application_number }} (Versi {{ application.version }})</p>
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <!-- Main Form & File Uploader -->
+        <div class="space-y-6 lg:col-span-2">
+          <!-- Details Form Card -->
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h3 class="mb-4 text-lg font-bold text-slate-900">Detail Pengajuan</h3>
+            <div class="space-y-4">
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700">Proyek Terkait</label>
+                <p class="rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-medium text-slate-800">
+                  {{ application.project?.name || '–' }}
+                </p>
+              </div>
+
+              <div>
+                <label class="mb-1.5 block text-sm font-semibold text-slate-700">Catatan Permohonan</label>
+                <textarea
+                  v-model="notes"
+                  placeholder="Masukkan penjelasan tambahan atau catatan untuk penilai..."
+                  rows="4"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/10"
+                ></textarea>
+              </div>
+            </div>
           </div>
-          <StatusBadge :status="application.status" />
+
+          <!-- File Upload Card -->
+          <div class="space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-900">Unggah Dokumen Pendukung</h3>
+            <p class="text-sm text-slate-500">Harap unggah dokumen yang diperlukan. Setidaknya dibutuhkan 1 dokumen sebelum mengajukan permohonan.</p>
+
+            <FileUploader
+              accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+              :maxSize="10"
+              :multiple="true"
+              :uploadUrl="`${apiBaseUrl}/api/applications/${applicationId}/documents`"
+              @upload-complete="handleFileUpload"
+            />
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <!-- Main Form & File Uploader -->
-          <div class="lg:col-span-2 space-y-6">
-            <!-- Details Form Card -->
-            <div class="bg-white/[0.02] border border-white/[0.08] rounded-xl p-6 shadow-xl">
-              <h3 class="text-lg font-bold text-white mb-4">Detail Pengajuan</h3>
-              <div class="space-y-4">
-                <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Proyek Terkait</label>
-                  <p class="text-sm text-white font-medium bg-white/5 border border-white/10 rounded-lg px-4 py-3">
-                    {{ application.project?.name || '–' }}
-                  </p>
-                </div>
+        <!-- Document List & Actions -->
+        <div class="space-y-6">
+          <!-- Uploaded Documents Card -->
+          <div class="flex max-h-[450px] flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h3 class="mb-4 text-lg font-bold text-slate-900">Dokumen Terlampir</h3>
 
-                <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Catatan Permohonan</label>
-                  <textarea
-                    v-model="notes"
-                    placeholder="Masukkan penjelasan tambahan atau catatan untuk penilai..."
-                    rows="4"
-                    class="w-full bg-[#161622] border border-white/[0.08] rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-purple-500 transition-colors"
-                  ></textarea>
+            <div class="flex-grow space-y-3 overflow-y-auto pr-1">
+              <div
+                v-for="doc in application.documents"
+                :key="doc.id"
+                class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3"
+              >
+                <div class="overflow-hidden">
+                  <p class="truncate text-xs font-semibold text-slate-800">{{ doc.file_name }}</p>
+                  <p class="text-[11px] text-slate-500">{{ formatSize(doc.file_size) }}</p>
                 </div>
+                <button
+                  class="shrink-0 p-1 text-rose-500 transition-colors hover:text-rose-700"
+                  aria-label="Hapus dokumen"
+                  @click="confirmDeleteDoc(doc)"
+                >
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
               </div>
-            </div>
 
-            <!-- File Upload Card -->
-            <div class="bg-white/[0.02] border border-white/[0.08] rounded-xl p-6 shadow-xl space-y-4">
-              <h3 class="text-lg font-bold text-white">Unggah Dokumen Pendukung</h3>
-              <p class="text-xs text-gray-400">Harap unggah dokumen yang diperlukan. Setidaknya dibutuhkan 1 dokumen sebelum mengajukan permohonan.</p>
-              
-              <FileUploader
-                accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
-                :maxSize="10"
-                :multiple="true"
-                :uploadUrl="`${apiBaseUrl}/api/applications/${applicationId}/documents`"
-                @upload-complete="handleFileUpload"
-              />
+              <div v-if="!application.documents || application.documents.length === 0" class="py-8 text-center text-xs italic text-slate-500">
+                Belum ada dokumen diunggah.
+              </div>
             </div>
           </div>
 
-          <!-- Document List & Actions -->
-          <div class="space-y-6">
-            <!-- Uploaded Documents Card -->
-            <div class="bg-white/[0.02] border border-white/[0.08] rounded-xl p-6 shadow-xl flex flex-col max-h-[450px]">
-              <h3 class="text-lg font-bold text-white mb-4">Dokumen Terlampir</h3>
-              
-              <div class="flex-grow overflow-y-auto space-y-3 pr-1">
-                <div
-                  v-for="doc in application.documents"
-                  :key="doc.id"
-                  class="border border-white/[0.08] rounded-lg p-3 bg-white/[0.01] flex items-center justify-between gap-3"
-                >
-                  <div class="overflow-hidden">
-                    <p class="text-xs font-semibold text-white truncate">{{ doc.file_name }}</p>
-                    <p class="text-[10px] text-gray-500">{{ formatSize(doc.file_size) }}</p>
-                  </div>
-                  <button
-                    class="text-red-400 hover:text-red-300 p-1 shrink-0 transition-colors"
-                    @click="confirmDeleteDoc(doc)"
-                  >
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                    </svg>
-                  </button>
-                </div>
+          <!-- Form Submissions Actions -->
+          <div class="space-y-3 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <BaseButton
+              variant="secondary"
+              customClass="w-full justify-center"
+              :loading="saving"
+              @click="saveDraft"
+            >
+              Simpan Draft
+            </BaseButton>
 
-                <div v-if="!application.documents || application.documents.length === 0" class="text-center py-8 text-xs text-gray-500 italic">
-                  Belum ada dokumen diunggah.
-                </div>
-              </div>
-            </div>
-
-            <!-- Form Submissions Actions -->
-            <div class="bg-white/[0.02] border border-white/[0.08] rounded-xl p-6 shadow-xl space-y-4">
-              <BaseButton
-                variant="secondary"
-                customClass="w-full justify-center"
-                :loading="saving"
-                @click="saveDraft"
-              >
-                Simpan Draft
-              </BaseButton>
-
-              <BaseButton
-                variant="primary"
-                customClass="w-full justify-center"
-                :disabled="!application.documents || application.documents.length === 0"
-                @click="showSubmitModal = true"
-              >
-                Submit Permohonan
-              </BaseButton>
-            </div>
+            <BaseButton
+              variant="primary"
+              customClass="w-full justify-center"
+              :disabled="!application.documents || application.documents.length === 0"
+              @click="showSubmitModal = true"
+            >
+              Submit Permohonan
+            </BaseButton>
           </div>
         </div>
       </div>
@@ -238,7 +237,7 @@ const submitApplication = async () => {
   try {
     // Save draft notes first
     await api.put(`/api/applications/${applicationId}`, { notes: notes.value })
-    
+
     // Submit application
     await api.post(`/api/applications/${applicationId}/submit`)
     success('Permohonan berhasil diajukan!')
