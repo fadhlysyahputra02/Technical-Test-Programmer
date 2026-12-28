@@ -1,106 +1,104 @@
 <template>
-  <div class="min-h-screen bg-[#0F0F16] text-[#E4E4ED] p-8">
-    <div class="max-w-6xl mx-auto space-y-8">
-      <!-- Header -->
-      <div>
-        <h1 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-purple-400 to-indigo-300 bg-clip-text text-transparent">Antrean Persetujuan</h1>
-        <p class="text-sm text-gray-400 mt-1">Tinjau dan berikan penilaian pada permohonan masuk</p>
-      </div>
+  <div class="space-y-6">
+    <!-- Header -->
+    <div>
+      <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Antrean Persetujuan</h1>
+      <p class="mt-1 text-sm text-slate-500">Tinjau dan berikan penilaian pada permohonan masuk</p>
+    </div>
 
-      <!-- Filters Section -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 bg-white/[0.02] border border-white/[0.08] p-5 rounded-xl">
-        <BaseInput
-          label="Cari Nomor Permohonan"
-          v-model="filters.search"
-          placeholder="Cari nomor permohonan..."
-          @input="handleFilterChange"
-        />
+    <!-- Filters Section -->
+    <div class="grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-3">
+      <BaseInput
+        label="Cari Nomor Permohonan"
+        v-model="filters.search"
+        placeholder="Cari nomor permohonan..."
+        @input="handleFilterChange"
+      />
 
-        <BaseSelect
-          label="Filter Status"
-          v-model="filters.status"
-          :options="statusOptions"
-          placeholder="Semua Status"
-          @update:modelValue="handleFilterChange"
-        />
+      <BaseSelect
+        label="Filter Status"
+        v-model="filters.status"
+        :options="statusOptions"
+        placeholder="Semua Status"
+        @update:modelValue="handleFilterChange"
+      />
 
-        <BaseSelect
-          label="Filter Proyek"
-          v-model="filters.project_id"
-          :options="projectOptions"
-          placeholder="Semua Proyek"
-          @update:modelValue="handleFilterChange"
-        />
+      <BaseSelect
+        label="Filter Proyek"
+        v-model="filters.project_id"
+        :options="projectOptions"
+        placeholder="Semua Proyek"
+        @update:modelValue="handleFilterChange"
+      />
 
-        <BaseInput
-          label="ID Pemohon (Applicant ID)"
-          v-model="filters.applicant_id"
-          type="number"
-          placeholder="Masukkan ID Pemohon..."
-          @input="handleFilterChange"
-        />
+      <BaseInput
+        label="ID Pemohon (Applicant ID)"
+        v-model="filters.applicant_id"
+        type="number"
+        placeholder="Masukkan ID Pemohon..."
+        @input="handleFilterChange"
+      />
 
-        <BaseInput
-          label="Tanggal Submit (Mulai)"
-          v-model="filters.date_from"
-          type="date"
-          @input="handleFilterChange"
-        />
+      <BaseInput
+        label="Tanggal Submit (Mulai)"
+        v-model="filters.date_from"
+        type="date"
+        @input="handleFilterChange"
+      />
 
-        <BaseInput
-          label="Tanggal Submit (Selesai)"
-          v-model="filters.date_to"
-          type="date"
-          @input="handleFilterChange"
-        />
-      </div>
-
-      <!-- Data Table -->
-      <DataTable
-        :columns="columns"
-        :rows="reviewStore.list"
-        :loading="reviewStore.loading"
-      >
-        <template #application_number="{ row }">
-          <router-link :to="`/reviewer/applications/${row.id}`" class="text-purple-400 hover:underline font-semibold font-mono">
-            {{ row.application_number }}
-          </router-link>
-        </template>
-        <template #project="{ row }">
-          {{ row.project?.name || '–' }}
-        </template>
-        <template #applicant="{ row }">
-          <div class="flex flex-col">
-            <span class="font-medium text-white">{{ row.applicant?.name || '–' }}</span>
-            <span class="text-xs text-gray-500 font-mono">ID: {{ row.applicant_id }}</span>
-          </div>
-        </template>
-        <template #status="{ row }">
-          <StatusBadge :status="row.status" />
-        </template>
-        <template #submitted_at="{ row }">
-          {{ formatDateTime(row.submitted_at) }}
-        </template>
-        <template #action="{ row }">
-          <router-link
-            :to="`/reviewer/applications/${row.id}`"
-            class="inline-block bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold px-3 py-2 rounded-lg transition-all"
-          >
-            Tinjau
-          </router-link>
-        </template>
-      </DataTable>
-
-      <!-- Pagination -->
-      <Pagination
-        v-if="reviewStore.pagination.last_page > 1"
-        :current-page="reviewStore.pagination.current_page"
-        :last-page="reviewStore.pagination.last_page"
-        :total="reviewStore.pagination.total"
-        :per-page="reviewStore.pagination.per_page"
-        @change="handlePageChange"
+      <BaseInput
+        label="Tanggal Submit (Selesai)"
+        v-model="filters.date_to"
+        type="date"
+        @input="handleFilterChange"
       />
     </div>
+
+    <!-- Data Table -->
+    <DataTable
+      :columns="columns"
+      :rows="reviewStore.list"
+      :loading="reviewStore.loading"
+    >
+      <template #application_number="{ row }">
+        <router-link :to="`/reviewer/applications/${row.id}`" class="font-mono font-semibold text-indigo-600 hover:text-indigo-700 hover:underline">
+          {{ row.application_number }}
+        </router-link>
+      </template>
+      <template #project="{ row }">
+        {{ row.project?.name || '–' }}
+      </template>
+      <template #applicant="{ row }">
+        <div class="flex flex-col">
+          <span class="font-semibold text-slate-900">{{ row.applicant?.name || '–' }}</span>
+          <span class="font-mono text-xs text-slate-500">ID: {{ row.applicant_id }}</span>
+        </div>
+      </template>
+      <template #status="{ row }">
+        <StatusBadge :status="row.status" />
+      </template>
+      <template #submitted_at="{ row }">
+        {{ formatDateTime(row.submitted_at) }}
+      </template>
+      <template #action="{ row }">
+        <router-link
+          :to="`/reviewer/applications/${row.id}`"
+          class="inline-block rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-indigo-500"
+        >
+          Tinjau
+        </router-link>
+      </template>
+    </DataTable>
+
+    <!-- Pagination -->
+    <Pagination
+      v-if="reviewStore.pagination.last_page > 1"
+      :current-page="reviewStore.pagination.current_page"
+      :last-page="reviewStore.pagination.last_page"
+      :total="reviewStore.pagination.total"
+      :per-page="reviewStore.pagination.per_page"
+      @change="handlePageChange"
+    />
   </div>
 </template>
 

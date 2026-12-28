@@ -1,30 +1,27 @@
 <template>
   <div
     :class="[
-      'relative border border-white/[0.08] rounded-xl p-6 bg-white/[0.01] backdrop-blur-md overflow-hidden transition-all hover:scale-[1.01]',
-      colorStyles[color]?.cardGlow || 'hover:shadow-purple-500/5'
+      'rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md',
+      colorStyles[color]?.cardHover || 'hover:border-indigo-200'
     ]"
   >
-    <!-- Background subtle glow -->
-    <div :class="['absolute -top-12 -right-12 w-28 h-28 rounded-full blur-[40px] opacity-10 pointer-events-none', colorStyles[color]?.glow || 'bg-purple-500']"></div>
-
-    <div class="flex items-center justify-between mb-4">
-      <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">{{ label }}</span>
-      <div :class="['p-2 rounded-lg bg-white/[0.03] border border-white/[0.08]', colorStyles[color]?.iconText || 'text-purple-400']">
+    <div class="mb-4 flex items-start justify-between gap-3">
+      <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">{{ label }}</span>
+      <div :class="['rounded-xl p-2', colorStyles[color]?.iconBox || 'bg-indigo-50 text-indigo-600']">
         <component :is="icon" v-if="typeof icon === 'object'" class="w-5 h-5" />
         <span v-else v-html="icon" class="w-5 h-5 block"></span>
       </div>
     </div>
 
     <div class="flex items-end justify-between">
-      <h3 class="text-3xl font-extrabold text-white tracking-tight">{{ value }}</h3>
-      
+      <h3 class="text-3xl font-extrabold tracking-tight text-slate-900">{{ value }}</h3>
+
       <!-- Optional Trend Badge -->
       <div
         v-if="trend"
         :class="[
-          'flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded',
-          trend.type === 'up' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'
+          'flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full',
+          trend.type === 'up' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'
         ]"
       >
         <svg v-if="trend.type === 'up'" class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -67,34 +64,28 @@ defineProps({
 
 const colorStyles = {
   purple: {
-    cardGlow: 'hover:shadow-[0_0_24px_rgba(147,51,234,0.05)] hover:border-purple-500/30',
-    glow: 'bg-purple-500',
-    iconText: 'text-purple-400'
+    cardHover: 'hover:border-violet-200',
+    iconBox: 'bg-violet-50 text-violet-600'
   },
   blue: {
-    cardGlow: 'hover:shadow-[0_0_24px_rgba(59,130,246,0.05)] hover:border-blue-500/30',
-    glow: 'bg-blue-500',
-    iconText: 'text-blue-400'
+    cardHover: 'hover:border-blue-200',
+    iconBox: 'bg-blue-50 text-blue-600'
   },
   amber: {
-    cardGlow: 'hover:shadow-[0_0_24px_rgba(245,158,11,0.05)] hover:border-amber-500/30',
-    glow: 'bg-amber-500',
-    iconText: 'text-amber-400'
+    cardHover: 'hover:border-amber-200',
+    iconBox: 'bg-amber-50 text-amber-600'
   },
   emerald: {
-    cardGlow: 'hover:shadow-[0_0_24px_rgba(16,185,129,0.05)] hover:border-emerald-500/30',
-    glow: 'bg-emerald-500',
-    iconText: 'text-emerald-400'
+    cardHover: 'hover:border-emerald-200',
+    iconBox: 'bg-emerald-50 text-emerald-600'
   },
   rose: {
-    cardGlow: 'hover:shadow-[0_0_24px_rgba(244,63,94,0.05)] hover:border-rose-500/30',
-    glow: 'bg-rose-500',
-    iconText: 'text-rose-400'
+    cardHover: 'hover:border-rose-200',
+    iconBox: 'bg-rose-50 text-rose-600'
   },
   gray: {
-    cardGlow: 'hover:shadow-[0_0_24px_rgba(255,255,255,0.02)] hover:border-white/20',
-    glow: 'bg-gray-400',
-    iconText: 'text-gray-400'
+    cardHover: 'hover:border-slate-300',
+    iconBox: 'bg-slate-100 text-slate-600'
   }
 }
 </script>

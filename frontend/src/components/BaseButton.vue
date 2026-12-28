@@ -3,7 +3,7 @@
     :type="type"
     :disabled="disabled || loading"
     :class="[
-      'inline-flex items-center justify-center font-semibold rounded-lg transition-all active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-purple-500/20 disabled:opacity-50 disabled:pointer-events-none',
+      'inline-flex items-center justify-center gap-2 font-semibold rounded-lg transition-all active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-indigo-500/15 disabled:opacity-50 disabled:pointer-events-none',
       sizeClasses[size],
       variantClasses[variant],
       customClass
@@ -13,7 +13,7 @@
     <!-- Spinner for loading state -->
     <svg
       v-if="loading"
-      class="animate-spin -ml-1 mr-2 h-4 w-4 text-current"
+      class="animate-spin h-4 w-4 text-current"
       fill="none"
       viewBox="0 0 24 24"
     >
@@ -31,7 +31,7 @@
         d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
       ></path>
     </svg>
-    <slot v-else></slot>
+    <slot></slot>
   </button>
 </template>
 
@@ -74,9 +74,9 @@ const sizeClasses = {
 }
 
 const variantClasses = {
-  primary: 'bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-lg shadow-purple-600/10 hover:shadow-purple-600/25 border border-transparent',
-  secondary: 'bg-white/[0.04] border border-white/[0.08] hover:bg-white/[0.08] text-white',
-  danger: 'bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white shadow-lg shadow-red-600/10 hover:shadow-red-600/25 border border-transparent',
-  ghost: 'bg-transparent hover:bg-white/[0.04] border border-transparent text-gray-300 hover:text-white'
+  primary: 'bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white shadow-md shadow-indigo-600/20 border border-transparent',
+  secondary: 'bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 shadow-sm',
+  danger: 'bg-rose-600 hover:bg-rose-500 text-white shadow-md shadow-rose-600/20 border border-transparent',
+  ghost: 'bg-transparent hover:bg-slate-100 border border-transparent text-slate-600 hover:text-slate-900'
 }
 </script>

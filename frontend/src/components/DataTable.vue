@@ -1,21 +1,21 @@
 <template>
-  <div class="w-full overflow-hidden border border-white/[0.08] rounded-xl bg-white/[0.01] backdrop-blur-md">
+  <div class="w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
     <div class="w-full overflow-x-auto">
-      <table class="w-full text-left border-collapse">
+      <table class="w-full min-w-[720px] text-left border-collapse">
         <!-- Table Header -->
         <thead>
-          <tr class="border-b border-white/[0.08] bg-white/[0.02]">
+          <tr class="border-b border-slate-200 bg-slate-50">
             <th
               v-for="col in columns"
               :key="col.key"
-              class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-gray-400 select-none"
-              :class="[col.sortable ? 'cursor-pointer hover:text-white transition-colors' : '']"
+              class="px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-500 select-none"
+              :class="[col.sortable ? 'cursor-pointer hover:text-indigo-700 transition-colors' : '']"
               @click="handleSort(col)"
             >
               <div class="flex items-center gap-1.5">
                 {{ col.label }}
                 <!-- Sort Icons -->
-                <span v-if="col.sortable" class="text-gray-500">
+                <span v-if="col.sortable" class="text-slate-400">
                   <svg
                     v-if="sortKey !== col.key"
                     class="w-3.5 h-3.5"
@@ -27,7 +27,7 @@
                   </svg>
                   <svg
                     v-else-if="sortDirection === 'asc'"
-                    class="w-3.5 h-3.5 text-purple-400"
+                    class="w-3.5 h-3.5 text-indigo-600"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -36,7 +36,7 @@
                   </svg>
                   <svg
                     v-else
-                    class="w-3.5 h-3.5 text-purple-400"
+                    class="w-3.5 h-3.5 text-indigo-600"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -56,23 +56,23 @@
             <tr
               v-for="i in 5"
               :key="'skeleton-' + i"
-              class="border-b border-white/[0.04] animate-pulse"
+              class="border-b border-slate-100 animate-pulse"
             >
               <td
                 v-for="col in columns"
                 :key="'skeleton-td-' + col.key"
                 class="px-6 py-4"
               >
-                <div class="h-4 bg-white/10 rounded w-2/3"></div>
+                <div class="h-4 bg-slate-200 rounded w-2/3"></div>
               </td>
             </tr>
           </template>
 
           <!-- Empty State -->
           <tr v-else-if="rows.length === 0">
-            <td :colspan="columns.length" class="px-6 py-12 text-center text-gray-500 text-sm">
+            <td :colspan="columns.length" class="px-6 py-12 text-center text-slate-500 text-sm">
               <svg
-                class="mx-auto h-12 w-12 text-gray-600 mb-3"
+                class="mx-auto h-12 w-12 text-slate-300 mb-3"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -88,12 +88,12 @@
             v-else
             v-for="(row, idx) in rows"
             :key="row.id || idx"
-            class="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors"
+            class="border-b border-slate-100 last:border-b-0 hover:bg-indigo-50/40 transition-colors"
           >
             <td
               v-for="col in columns"
               :key="col.key"
-              class="px-6 py-4 text-sm text-gray-300"
+              class="px-6 py-4 text-sm text-slate-700"
             >
               <slot :name="col.key" :row="row" :value="row[col.key]">
                 {{ row[col.key] ?? '–' }}

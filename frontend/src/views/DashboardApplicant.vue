@@ -1,36 +1,36 @@
 <template>
-  <div class="space-y-8">
-    <!-- Profile Card (Premium Layout) -->
-    <div class="bg-white/[0.02] border border-white/[0.08] rounded-2xl p-6 backdrop-blur-xl relative overflow-hidden shadow-2xl">
-      <!-- Glow effect -->
-      <div class="absolute -top-12 -left-12 w-32 h-32 rounded-full bg-purple-600/10 blur-2xl pointer-events-none"></div>
-      
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-6 relative z-10">
-        <div class="flex flex-col sm:flex-row items-center gap-5">
-          <div class="h-16 w-16 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center text-2xl font-bold text-white shadow-xl shadow-purple-600/10">
+  <div class="space-y-6">
+    <!-- Profile Card -->
+    <div class="relative overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-r from-white to-indigo-50 p-6 shadow-sm sm:p-8">
+      <div class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-indigo-200/40 blur-3xl"></div>
+
+      <div class="relative flex flex-col items-center justify-between gap-6 sm:flex-row">
+        <div class="flex flex-col items-center gap-5 sm:flex-row">
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-2xl font-bold text-white shadow-lg shadow-indigo-600/25">
             {{ user?.name ? user.name.charAt(0).toUpperCase() : 'U' }}
           </div>
           <div class="text-center sm:text-left">
-            <h2 class="text-2xl font-bold text-white tracking-tight">{{ user?.name }}</h2>
-            <p class="text-xs text-gray-400 mt-1">{{ user?.email }}</p>
+            <p class="text-sm font-medium text-slate-500">Selamat datang,</p>
+            <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">{{ user?.name }}</h2>
+            <p class="mt-1 text-sm text-slate-500">{{ user?.email }}</p>
             <div class="mt-3">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-500/15 text-purple-300 border border-purple-500/20 uppercase tracking-wider">
+              <span class="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-indigo-700">
                 Pemohon (Applicant)
               </span>
             </div>
           </div>
         </div>
 
-        <div class="flex gap-3">
+        <div class="flex flex-wrap justify-center gap-3">
           <router-link
             to="/projects"
-            class="px-4 py-2 border border-white/[0.08] hover:bg-white/[0.04] text-white rounded-lg text-sm font-semibold transition-all"
+            class="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-900"
           >
             Lihat Proyek
           </router-link>
           <router-link
             to="/applications/create"
-            class="px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-lg text-sm font-semibold shadow-lg shadow-purple-600/10 transition-all"
+            class="rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-600/20 transition-all hover:from-indigo-500 hover:to-violet-500"
           >
             Buat Permohonan
           </router-link>
@@ -39,7 +39,7 @@
     </div>
 
     <!-- Stats Grid -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
       <DashboardStatCard
         label="Total Pengajuan"
         :value="summary.total || 0"
@@ -85,9 +85,9 @@
     </div>
 
     <!-- Analytics & Chart Section -->
-    <div class="bg-white/[0.01] border border-white/[0.08] rounded-2xl p-6 backdrop-blur-md">
-      <h3 class="text-lg font-bold text-white mb-6">Tren Pengajuan Bulanan (12 Bulan Terakhir)</h3>
-      <div class="h-[300px] w-full relative">
+    <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h3 class="mb-6 text-lg font-bold text-slate-900">Tren Pengajuan Bulanan (12 Bulan Terakhir)</h3>
+      <div class="relative h-[300px] w-full">
         <canvas ref="chartCanvas"></canvas>
       </div>
     </div>
@@ -95,12 +95,12 @@
     <!-- Recent Applications Table -->
     <div class="space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold text-white">5 Permohonan Terbaru</h3>
-        <router-link to="/applications" class="text-xs text-purple-400 hover:underline">Lihat Semua</router-link>
+        <h3 class="text-lg font-bold text-slate-900">5 Permohonan Terbaru</h3>
+        <router-link to="/applications" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 hover:underline">Lihat Semua</router-link>
       </div>
       <DataTable :columns="tableColumns" :rows="recentApplications" :loading="loading">
         <template #application_number="{ row }">
-          <router-link :to="`/applications/${row.id}`" class="text-purple-400 hover:underline font-semibold font-mono">
+          <router-link :to="`/applications/${row.id}`" class="font-mono font-semibold text-indigo-600 hover:text-indigo-700 hover:underline">
             {{ row.application_number }}
           </router-link>
         </template>
@@ -116,7 +116,7 @@
         <template #action="{ row }">
           <router-link
             :to="`/applications/${row.id}`"
-            class="text-xs bg-white/5 border border-white/10 hover:bg-white/10 text-white font-medium px-3 py-1.5 rounded-lg transition-all"
+            class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-900"
           >
             Detail
           </router-link>
@@ -170,7 +170,7 @@ const fetchDashboardData = async () => {
     const { summary: sum, chart_monthly: chartData, recent_applications: recent } = response.data
     summary.value = sum || {}
     recentApplications.value = recent || []
-    
+
     renderChart(chartData || [])
   } catch (err) {
     console.error('Gagal mengambil data dashboard applicant:', err)
@@ -200,26 +200,26 @@ const renderChart = (chartData) => {
         {
           label: 'Total Pengajuan',
           data: totals,
-          backgroundColor: 'rgba(147, 51, 234, 0.4)',
-          borderColor: 'rgb(147, 51, 234)',
+          backgroundColor: 'rgba(99, 102, 241, 0.75)',
+          borderColor: 'rgb(79, 70, 229)',
           borderWidth: 1.5,
-          borderRadius: 4
+          borderRadius: 6
         },
         {
           label: 'Disetujui',
           data: approved,
-          backgroundColor: 'rgba(16, 185, 129, 0.4)',
-          borderColor: 'rgb(16, 185, 129)',
+          backgroundColor: 'rgba(16, 185, 129, 0.75)',
+          borderColor: 'rgb(5, 150, 105)',
           borderWidth: 1.5,
-          borderRadius: 4
+          borderRadius: 6
         },
         {
           label: 'Ditolak',
           data: rejected,
-          backgroundColor: 'rgba(244, 63, 94, 0.4)',
-          borderColor: 'rgb(244, 63, 94)',
+          backgroundColor: 'rgba(244, 63, 94, 0.75)',
+          borderColor: 'rgb(225, 29, 72)',
           borderWidth: 1.5,
-          borderRadius: 4
+          borderRadius: 6
         }
       ]
     },
@@ -229,19 +229,19 @@ const renderChart = (chartData) => {
       plugins: {
         legend: {
           labels: {
-            color: '#9CA3AF',
+            color: '#475569',
             font: { family: 'Inter, system-ui' }
           }
         }
       },
       scales: {
         x: {
-          grid: { color: 'rgba(255, 255, 255, 0.05)' },
-          ticks: { color: '#9CA3AF' }
+          grid: { color: 'rgba(148, 163, 184, 0.15)' },
+          ticks: { color: '#64748b' }
         },
         y: {
-          grid: { color: 'rgba(255, 255, 255, 0.05)' },
-          ticks: { color: '#9CA3AF', stepSize: 1 }
+          grid: { color: 'rgba(148, 163, 184, 0.15)' },
+          ticks: { color: '#64748b', stepSize: 1 }
         }
       }
     }

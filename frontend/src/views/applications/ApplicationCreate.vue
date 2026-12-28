@@ -1,47 +1,45 @@
 <template>
-  <div class="min-h-screen bg-[#0F0F16] text-[#E4E4ED] p-8">
-    <div class="max-w-xl mx-auto space-y-8">
-      <!-- Back Link -->
-      <router-link to="/applications" class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors duration-200">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-        </svg>
-        Kembali ke Daftar Permohonan
-      </router-link>
+  <div class="mx-auto max-w-xl space-y-6">
+    <!-- Back Link -->
+    <router-link to="/applications" class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition-colors hover:text-indigo-700">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+      </svg>
+      Kembali ke Daftar Permohonan
+    </router-link>
 
-      <div>
-        <h1 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Buat Permohonan Baru</h1>
-        <p class="text-sm text-gray-400 mt-1">Pilih salah satu proyek aktif untuk mulai membuat draft permohonan baru</p>
-      </div>
+    <div>
+      <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Buat Permohonan Baru</h1>
+      <p class="mt-1 text-sm text-slate-500">Pilih salah satu proyek aktif untuk mulai membuat draft permohonan baru</p>
+    </div>
 
-      <div class="bg-white/[0.02] border border-white/[0.08] rounded-xl p-8 shadow-2xl relative">
-        <form @submit.prevent="handleSubmit" class="space-y-6">
-          <BaseSelect
-            label="Pilih Proyek"
-            v-model="form.project_id"
-            :options="projects"
-            placeholder="Pilih proyek untuk permohonan ini"
-            required
-            :error="errors.project_id?.[0]"
-          />
+    <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <form @submit.prevent="handleSubmit" class="space-y-5">
+        <BaseSelect
+          label="Pilih Proyek"
+          v-model="form.project_id"
+          :options="projects"
+          placeholder="Pilih proyek untuk permohonan ini"
+          required
+          :error="errors.project_id?.[0]"
+        />
 
-          <div v-if="generalError" class="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg p-3">
-            {{ generalError }}
-          </div>
+        <div v-if="generalError" class="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">
+          {{ generalError }}
+        </div>
 
-          <div class="flex justify-end gap-3 pt-4">
-            <router-link to="/applications">
-              <BaseButton variant="ghost">Batal</BaseButton>
-            </router-link>
-            <BaseButton
-              type="submit"
-              :loading="loading"
-            >
-              Buat Draft Permohonan
-            </BaseButton>
-          </div>
-        </form>
-      </div>
+        <div class="flex justify-end gap-3 pt-2">
+          <router-link to="/applications">
+            <BaseButton variant="ghost">Batal</BaseButton>
+          </router-link>
+          <BaseButton
+            type="submit"
+            :loading="loading"
+          >
+            Buat Draft Permohonan
+          </BaseButton>
+        </div>
+      </form>
     </div>
   </div>
 </template>

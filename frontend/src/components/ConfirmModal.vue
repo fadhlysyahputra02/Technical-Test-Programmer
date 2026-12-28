@@ -9,8 +9,10 @@
       <!-- Warning or Danger Icon based on variant -->
       <div
         :class="[
-          'p-3.5 rounded-full mb-4 bg-white/5 border',
-          variant === 'danger' ? 'text-red-400 border-red-500/20' : 'text-purple-400 border-purple-500/20'
+          'p-3.5 rounded-full mb-4 border',
+          variant === 'danger'
+            ? 'bg-rose-50 text-rose-600 border-rose-100'
+            : 'bg-indigo-50 text-indigo-600 border-indigo-100'
         ]"
       >
         <svg v-if="variant === 'danger'" class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -21,7 +23,7 @@
         </svg>
       </div>
 
-      <p class="text-sm text-gray-300 leading-relaxed">{{ message }}</p>
+      <p class="text-sm text-slate-600 leading-relaxed">{{ message }}</p>
     </div>
 
     <template #footer>
