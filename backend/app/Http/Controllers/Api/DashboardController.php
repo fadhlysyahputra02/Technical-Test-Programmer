@@ -107,7 +107,7 @@ class DashboardController extends Controller
         // Index by [month_key][status] => count
         $indexed = [];
         foreach ($rows as $row) {
-            $indexed[$row->month_key][$row->status] = (int) $row->total;
+            $indexed[$row->month_key][$row->status->value] = (int) $row->total;
         }
 
         return collect($months)->map(function (array $month) use ($indexed) {
@@ -203,7 +203,7 @@ class DashboardController extends Controller
 
         $indexed = [];
         foreach ($rows as $row) {
-            $indexed[$row->month_key][$row->decision] = (int) $row->total;
+            $indexed[$row->month_key][$row->decision->value] = (int) $row->total;
         }
 
         return collect($months)->map(function (array $month) use ($indexed) {
